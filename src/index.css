@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  /* Status bar color matching - highest level background */
+  html {
+    background: hsl(200 70% 85%); /* Fallback color */
+    min-height: 100dvh; /* Dynamic viewport height */
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background image with parallax (desktop only) */
+  html::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-image: url('/lucky-day-labs-academy-background.jpeg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    will-change: transform;
+  }
+
+  /* Disable parallax on mobile for performance */
+  @media (max-width: 768px) {
+    html::before {
+      top: 0;
+      height: 100%;
+      position: fixed;
+    }
+  }
+
+  body {
+    background: transparent; /* Inherit from html */
+    min-height: 100dvh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+
+  :root {
+    /* TESTING: Light Blue Theme */
+    --background: 200 70% 85%;
+    --foreground: 150 33% 1%; /* Obsidian #020403 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 140 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 15% 15%;
+
+    /* Vibrant Blue as primary to match background */
+    --primary: 210 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 220 75% 65%;
+
+    /* Cream/Off-White as secondary */
+    --secondary: 42 35% 88%;
+    --secondary-foreground: 140 65% 20%;
+    --secondary-glow: 42 45% 92%;
+
+    --muted: 48 40% 94%;
+    --muted-foreground: 140 10% 45%;
+
+    --accent: var(--course-primary); /* Adaptive course color */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 45 20% 98%;
+
+    --border: 0 0% 100% / 0.3;
+    --input: 0 0% 98%;
+    --ring: 145 65% 35%;
+
+    --radius: 1.25rem;
+
+    /* Course-specific theming (dynamically set) */
+    --course-primary: 42 35% 88%; /* Default: off-white/cream - base color */
+    --course-primary-bg: 42 35% 88% / 0.5; /* Card backgrounds - 50% */
+    --course-primary-hover: 42 35% 88% / 0.5; /* Hover states - 50% */
+    --course-primary-accent: 42 35% 88% / 0.5; /* Borders & accents - 50% */
+    --course-primary-solid: 42 35% 88% / 0.5; /* Active/selected states - 50% */
+    --course-primary-icon: 42 35% 88% / 0.5; /* Icons - 50% */
+
+    /* Frosted glass effect properties */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.5;
+    --glass-highlight: 48 40% 94% / 0.9;
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+    /* Gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(210 70% 55%), hsl(220 75% 65%));
+    --gradient-subtle: linear-gradient(180deg, hsl(210 60% 60% / 0.1), hsl(220 70% 70% / 0.05));
+
+    /* Frosted glass shadows */
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    --shadow-frosted: 0 4px 16px 0 rgba(31, 38, 135, 0.08);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+  }
+}
+
+/* Status bar color matching for iOS */
+@supports (-webkit-touch-callout: none) {
+  html {
+    background: hsl(200 70% 85%);
+    min-height: 100dvh;
+    -webkit-perspective: 1000;
+    -webkit-backface-visibility: hidden;
+  }
+
+  html::before {
+    -webkit-perspective: 1000;
+    -webkit-backface-visibility: hidden;
+  }
+  
+  body {
+    background: transparent;
+    min-height: 100dvh;
+    -webkit-perspective: 1000;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+@layer utilities {
+  /* GPU acceleration for smooth animations */
+  .transform-gpu {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  /* Prevent iOS text selection/callouts */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safe area insets for notched devices */
+  .ios-safe-area {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .webkit-perspective-fix {
+    -webkit-perspective: 1000;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .glass-morphism {
+    background: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .neo-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .rainbow-border {
+    position: relative;
+  }
+
+  .rainbow-border::before,
+  .rainbow-border::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #fb0094, #0000ff, #00ff00, #ffff00, #ff0000, #fb0094, #0000ff, #00ff00, #ffff00, #ff0000);
+    background-size: 400%;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    z-index: -1;
+    animation: rainbow 20s linear infinite;
+  }
+
+  .rainbow-border::after {
+    filter: blur(50px);
+  }
+
+  @keyframes rainbow {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+  }
+}
+
+/* Reactive toast width based on content */
+[data-sonner-toast] {
+  width: fit-content !important;
+  min-width: 280px !important;
+  max-width: min(600px, calc(100vw - 48px)) !important;
+  padding: 12px 16px !important;
+}
+
+[data-sonner-toast] [data-content] {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+}
